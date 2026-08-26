@@ -52,6 +52,11 @@ async function main(): Promise<void> {
       return status(args, flags);
     case 'attach':
       return attach(args, flags);
+    case 'version':
+    case '--version':
+    case '-v':
+      console.log('pr-agent 0.1.0');
+      return;
     case 'help':
     case '--help':
     case '-h':
