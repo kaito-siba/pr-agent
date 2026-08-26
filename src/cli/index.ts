@@ -4,6 +4,7 @@ import { sync } from './commands/sync.ts';
 import { apply } from './commands/apply.ts';
 import { status } from './commands/status.ts';
 import { attach } from './commands/attach.ts';
+import { parseFlags } from './parse.ts';
 
 const HELP = `pr-agent — GitHub の PR / review thread と Claude Code session を対応付けるレビューループ CLI
 
@@ -16,27 +17,6 @@ const HELP = `pr-agent — GitHub の PR / review thread と Claude Code session
 
 PR の指定: URL / owner/repo#N / 番号（cwd のリポジトリ）。省略時は cwd で登録済みの PR が 1 件なら自動選択。
 `;
-
-function parseFlags(argv: string[]): { args: string[]; flags: Map<string, string> } {
-  const args: string[] = [];
-  const flags = new Map<string, string>();
-  for (let i = 0; i < argv.length; i++) {
-    const a = argv[i]!;
-    if (a.startsWith('--')) {
-      const key = a.slice(2);
-      const next = argv[i + 1];
-      if (next !== undefined && !next.startsWith('--')) {
-        flags.set(key, next);
-        i++;
-      } else {
-        flags.set(key, 'true');
-      }
-    } else {
-      args.push(a);
-    }
-  }
-  return { args, flags };
-}
 
 async function main(): Promise<void> {
   const [cmd, ...rest] = process.argv.slice(2);
