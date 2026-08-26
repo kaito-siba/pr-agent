@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { handoff } from './commands/handoff.ts';
 import { sync } from './commands/sync.ts';
 import { apply } from './commands/apply.ts';
@@ -54,9 +55,13 @@ async function main(): Promise<void> {
       return attach(args, flags);
     case 'version':
     case '--version':
-    case '-v':
-      console.log('pr-agent 0.1.0');
+    case '-v': {
+      const pkg = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8')) as {
+        version: string;
+      };
+      console.log(`pr-agent ${pkg.version}`);
       return;
+    }
     case 'help':
     case '--help':
     case '-h':
