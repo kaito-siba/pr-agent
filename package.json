@@ -1,0 +1,21 @@
+{
+  "name": "pr-agent",
+  "version": "0.1.0",
+  "description": "GitHub の PR / review thread と Claude Code session を対応付け、レビューループを自動化する CLI",
+  "type": "module",
+  "private": true,
+  "bin": {
+    "pr-agent": "./bin/pr-agent.js"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test 'test/**/*.test.ts'"
+  },
+  "devDependencies": {
+    "@types/node": "^24.3.0",
+    "typescript": "^5.9.2"
+  }
+}
